@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>My Library</h1>
+        <a href="{% url 'books:reading-session-create' %}" class="btn btn-primary">Add a new book</a>
+    </div>
+    <div class="list-group">
+        {% for session in reading_sessions %}
+            <a href="{% url 'books:book-detail' session.book.pk %}" class="list-group-item list-group-item-action">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">{{ session.book.title }}</h5>
+                    <small>{{ session.last_read_date|timesince }} ago</small>
+                </div>
+                <p class="mb-1">{{ session.book.author }}</p>
+                <span class="badge bg-secondary">{{ session.get_status_display }}</span>
+            </a>
+        {% empty %}
+            <p class="text-center">Your library is empty.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

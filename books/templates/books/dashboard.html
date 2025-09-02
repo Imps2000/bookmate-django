@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Dashboard</h1>
+
+    <h2>Reading Statistics</h2>
+    <p><strong>Completed Books:</strong> {{ completed_books }}</p>
+    <p><strong>Currently Reading:</strong> {{ reading_books }}</p>
+    <p><strong>On Hold:</strong> {{ on_hold_books }}</p>
+
+    <h2>Reading Goals</h2>
+    <ul>
+        {% for goal in reading_goals %}
+            <li>{{ goal.year }}-{{ goal.month }}: {{ goal.completed_count }} / {{ goal.goal_count }}</li>
+        {% empty %}
+            <li>No reading goals set.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

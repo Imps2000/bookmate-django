@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>{{ book.title }}</h1>
+    <p><strong>Author:</strong> {{ book.author }}</p>
+    <p><strong>Publisher:</strong> {{ book.publisher }}</p>
+    <p><strong>Pages:</strong> {{ book.pages }}</p>
+    <p><strong>Category:</strong> {{ book.category }}</p>
+
+    <h2>My Reading Session</h2>
+    {% if reading_session %}
+        <p><strong>Status:</strong> {{ reading_session.get_status_display }}</p>
+        <p><strong>Current Page:</strong> {{ reading_session.current_page }}</p>
+        <p><strong>Started Reading:</strong> {{ reading_session.start_date }}</p>
+        <p><strong>Last Read:</strong> {{ reading_session.last_read_date }}</p>
+    {% else %}
+        <p>You haven't started reading this book yet.</p>
+        <a href="#">Start Reading</a>
+    {% endif %}
+
+    <h2>My Notes</h2>
+    <a href="{% url 'books:book-note-create' %}">Add a new note</a>
+    <ul>
+        {% for note in notes %}
+            <li>
+                <strong>Page {{ note.page }}:</strong> {{ note.content }}
+                {% if note.is_highlight %} (Highlight) {% endif %}
+            </li>
+        {% empty %}
+            <li>No notes for this book yet.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
